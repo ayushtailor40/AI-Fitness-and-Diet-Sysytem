@@ -1,172 +1,104 @@
-friendly
+GitHub
 
 🧠 AI Fitness and Diet System
 
-An intelligent web-based system that predicts a personalized diet plan and fitness recommendations based on age, weight, gender, and activity level. Built using Python, Flask, HTML, CSS, Machine Learning, and contains proper project structure for deployment.
+The AI Fitness and Diet System is a smart web-based application designed to generate personalized daily calorie requirements and diet recommendations. By using Machine Learning and a clean user interface, it helps users understand their nutritional needs based on simple inputs like age, weight, gender, and activity level.
 
-🚀 Features
+✅ Features
 
-✅ Predicts personalized daily calorie intake
-✅ Generates a customized diet plan for the user
-✅ Uses Machine Learning model trained on fitness dataset
-✅ Collects user inputs (age, weight, gender, activity level)
-✅ Clean user interface with HTML + CSS
-✅ Tracks user progress (optional CSV storage)
-✅ Fully runnable on VS Code
-✅ Easy-to-extend architecture
+Predicts daily calorie intake using an ML model
 
-🏗️ Project Architecture
-AI-Fitness-Diet-System/
-│── app.py
-│── model.pkl
-│── le_gender.pkl
-│── le_activity.pkl
-│── progress.csv
-│── static/
-│   └── style.css
-│── templates/
-│   ├── index.html
-│   └── result.html
-│── README.md
-└── requirements.txt
+Provides a personalized diet suggestion
 
-🛠️ Technologies Used
+Clean and simple web interface
 
-Python 3.x
+Takes inputs such as age, weight, gender, and activity level
 
-Flask (Web Framework)
+Stores user progress (optional)
 
-HTML5 / CSS3
+Built with Python Flask and easy to run on VS Code
 
-Machine Learning (Pickle Model)
+🛠️ Technology Stack
 
-NumPy, Pandas
+Python – Backend and Machine Learning logic
 
-Bootstrap / CSS Framework (optional)
+Flask – Web server and routing
 
-⚙️ Installation & Setup
-✅ 1. Clone the Repository
-git clone https://github.com/your-username/AI-Fitness-Diet-System.git
-cd AI-Fitness-Diet-System
+HTML & CSS – Frontend UI
 
-✅ 2. Create Virtual Environment
-python -m venv venv
+NumPy & Pandas – Data processing
 
-✅ 3. Activate Virtual Environment
+Pickle – Model and encoder storage
 
-Windows:
+🔧 How It Works
 
-venv\Scripts\activate
-
-
-If you get “script execution disabled” error:
-
-Set-ExecutionPolicy Unrestricted -Scope Process
-
-✅ 4. Install Dependencies
-pip install -r requirements.txt
-
-▶️ Run the Application
-python app.py
-
-
-Now open your browser:
-👉 http://127.0.0.1:5000
-
-🏋️ Input Fields
-
-Users must provide:
-
-Field	Description
-Age	User's age
-Weight	Current body weight
-Gender	Male / Female
-Activity Level	Sedentary, Moderate, Active
-📊 Output Generated
-
-The system predicts:
-
-✅ 1. Recommended daily calorie intake
-✅ 2. Suggested diet plan
-✅ 3. Fitness suggestions (basic workouts)
-✅ 4. Optional progress tracking saved in CSV
-📁 Example Code Snippets
-✅ app.py
-from flask import Flask, render_template, request
-import pickle
-import numpy as np
-import pandas as pd
-
-app = Flask(__name__)
-
-model = pickle.load(open('model.pkl', 'rb'))
-le_gender = pickle.load(open('le_gender.pkl', 'rb'))
-le_activity = pickle.load(open('le_activity.pkl', 'rb'))
-
-PROGRESS_FILE = 'progress.csv'
-
-@app.route('/')
-def index():
-    return render_template('index.html')
-
-@app.route('/predict', methods=['POST'])
-def predict():
-    age = int(request.form['age'])
-    weight = float(request.form['weight'])
-    gender = le_gender.transform([request.form['gender']])[0]
-    activity = le_activity.transform([request.form['activity']])[0]
-
-    features = np.array([[age, weight, gender, activity]])
-    prediction = model.predict(features)[0]
-
-    df = pd.DataFrame([[age, weight, request.form['gender'], request.form['activity'], prediction]])
-    df.to_csv(PROGRESS_FILE, mode='a', header=False, index=False)
-
-    return render_template('result.html', calories=prediction)
-
-if __name__ == '__main__':
-    app.run(debug=True)
-
-🧪 Machine Learning Model
-
-The model is trained to predict daily calories using:
+The system collects user details:
 
 Age
 
 Weight
 
-Gender (Label-Encoded)
+Gender
 
-Activity-Level (Label-Encoded)
+Activity level
 
-After training, the model is saved as:
+These inputs are processed through a trained ML model to calculate:
 
-model.pkl  
-le_gender.pkl  
-le_activity.pkl
+Recommended daily calorie intake
 
-🎨 UI Preview
+Basic diet and fitness suggestions
 
-✅ Home Page (User Input Form)
-✅ Results Page (Predicted Calories + Diet Plan)
+This helps users gain a quick understanding of the calories they need to stay fit or maintain their health.
 
-📌 Future Enhancements
+📦 Project Folder Structure
 
-✅ Add BMI calculator
-✅ Add weekly progress dashboard
-✅ Add workout recommendation system
-✅ Add user authentication
-✅ Deploy on Render / Railway / Heroku
+The project includes:
 
-🤝 Contributing
+Flask application script
 
-Pull requests are welcome!
-For major changes, please open an issue first to discuss what you would like to improve.
+ML model files (Pickle format)
+
+HTML templates for UI pages
+
+CSS files for styling
+
+Dependencies list
+
+Optional CSV file for saving progress
+
+🚀 Getting Started
+
+To run this project:
+
+Clone the repository
+
+Create and activate a virtual environment
+
+Install the required dependencies
+
+Run the Flask app
+
+Open the local URL to use the system
+
+Everything is lightweight and simple to set up.
+
+🔮 Future Enhancements
+
+BMI and body fat calculator
+
+Workout recommendations
+
+User login and authentication
+
+Graph-based progress dashboard
+
+Cloud deployment support
+
+🤝 Contributions
+
+Contributions are always welcome.
+If you want to suggest improvements or add new features, feel free to open an issue or submit a pull request.
 
 📄 License
 
 This project is licensed under the MIT License.
-
-⭐ Show Your Support
-
-If you like this project, don’t forget to star ⭐ the repository!
