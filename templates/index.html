@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Fitness & Diet System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 bg-white p-5 rounded shadow">
+            <h2 class="text-center mb-4">AI Fitness & Diet System</h2>
+            <form action="/predict" method="post">
+                <div class="mb-3"><input type="number" name="age" class="form-control" placeholder="Age" required></div>
+                <div class="mb-3"><input type="number" name="weight" class="form-control" placeholder="Weight (kg)" required></div>
+                <div class="mb-3"><input type="number" name="height" class="form-control" placeholder="Height (cm)" required></div>
+                <div class="mb-3">
+                    <select name="gender" class="form-select" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="other">other</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <select name="activity" class="form-select" required>
+                        <option value="">Select Activity Level</option>
+                        <option value="Sedentary">Sedentary</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="Active">Active</option>
+                    </select>
+                </div>
+                <div class="d-grid"><button type="submit" class="btn btn-primary">Predict Diet</button></div>
+            </form>
+
+            {% if diet %}
+            <div class="alert alert-success mt-4 text-center">
+                <h4>Recommended Diet: {{ diet }}</h4>
+                <p>BMI: {{ bmi }} ({{ bmi_category }})</p>
+                <p>Calories: {{ diet_details.Calories }} | Protein: {{ diet_details.Protein }} | Carbs: {{ diet_details.Carbs }} | Fat: {{ diet_details.Fat }}</p>
+                <h5>Sample Meals:</h5>
+                <ul>
+                    {% for meal in diet_details.Meals %}
+                        <li>{{ meal }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h5 class="mt-4">Macro Distribution:</h5>
+                <canvas id="macroChart" width="400" height="400"></canvas>
+
+                <h5 class="mt-4">Weight Progress:</h5>
+                <canvas id="progressChart" width="400" height="400"></canvas>
+
+                <script>
+                    // Macro Pie Chart
+                    const ctx = document.getElementById('macroChart').getContext('2d');
+                    const macroChart = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: ['Protein (g)', 'Carbs (g)', 'Fat (g)'],
+                            datasets: [{
+                                label: 'Macros',
+                                data: [
+                                    {{ diet_details.Protein|replace('g','') }},
+                                    {{ diet_details.Carbs|replace('g','') }},
+                                    {{ diet_details.Fat|replace('g','') }}
+                                ],
+                                backgroundColor: ['#36A2EB', '#FFCE56', '#FF6384']
+                            }]
+                        }
+                    });
+
+                    // Progress Line Chart
+                    const progressCtx = document.getElementById('progressChart').getContext('2d');
+                    const progressChart = new Chart(progressCtx, {
+                        type: 'line',
+                        data: {
+                            labels: [
+                                {% for entry in progress_data %}
+                                    '{{ entry.Date }}',
+                                {% endfor %}
+                            ],
+                            datasets: [{
+                                label: 'Weight (kg)',
+                                data: [
+                                    {% for entry in progress_data %}
+                                        {{ entry.Weight }},
+                                    {% endfor %}
+                                ],
+                                borderColor: '#36A2EB',
+                                fill: false,
+                                tension: 0.1
+                            },{
+                                label: 'BMI',
+                                data: [
+                                    {% for entry in progress_data %}
+                                        {{ entry.BMI }},
+                                    {% endfor %}
+                                ],
+                                borderColor: '#FF6384',
+                                fill: false,
+                                tension: 0.1
+                            }]
+                        }
+                    });
+                </script>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</body>
+</html>
